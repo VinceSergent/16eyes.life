@@ -188,7 +188,7 @@ body { margin: 0; background: var(--bg); color: var(--ice); font-family: var(--s
     <button class="hub" id="eye1" aria-label="The center of the disc"></button>
   </div>
 
-  <div class="count" id="count" role="timer" aria-label="EP out Friday, November 27">00:00:00:00.00</div>
+  <div class="count" id="count" hidden role="timer" aria-label="EP out Friday, November 27">00:00:00:00.00</div>
 
   <div id="logoWrap"><h1 class="logo" id="logo">16eyes</h1></div>
 
@@ -742,6 +742,8 @@ body { margin: 0; background: var(--bg); color: var(--ice); font-family: var(--s
     document.documentElement.classList.toggle('fits', Z > 1);
   }
   // the EP drops Friday Nov 27 2026 at midnight in Houston (CST, UTC-6)
+  // hidden for now (Nov 30 2026): to bring it back, set SHOW_COUNT = true and remove `hidden` from #count
+  const SHOW_COUNT = false;
   const EP_AT = Date.parse('2026-11-27T06:00:00Z');
   const pad = (n, k = 2) => String(n).padStart(k, '0');
   function countText() {
@@ -750,7 +752,7 @@ body { margin: 0; background: var(--bg); color: var(--ice); font-family: var(--s
     const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, sec = Math.floor(ms / 1e3) % 60, cs = Math.floor(ms / 10) % 100;
     return `${pad(d)}:${pad(h)}:${pad(m)}:${pad(sec)}.${pad(cs)}`;
   }
-  { const ce = document.getElementById('count'); const tick = () => { ce.textContent = countText(); }; tick(); setInterval(tick, 50); }
+  if (SHOW_COUNT) { const ce = document.getElementById('count'); const tick = () => { ce.textContent = countText(); }; tick(); setInterval(tick, 50); }
   const sansAt = (el, w = 700) => `${w} ${parseFloat(getComputedStyle(el).fontSize) * S}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
   const hasLS = 'letterSpacing' in g;
 
@@ -985,10 +987,12 @@ body { margin: 0; background: var(--bg); color: var(--ice); font-family: var(--s
     });
     if (hasLS) g.letterSpacing = '0px';
     // EP countdown, ticking in hundredths
-    const ce = $('count'), cr = rect(ce);
-    g.font = sansAt(ce); if (hasLS) g.letterSpacing = (1.5 * S) + 'px';
-    g.fillStyle = 'rgba(214,236,243,.82)'; g.fillText(countText(), cr.cx, cr.cy);
-    if (hasLS) g.letterSpacing = '0px';
+    if (SHOW_COUNT) {
+      const ce = $('count'), cr = rect(ce);
+      g.font = sansAt(ce); if (hasLS) g.letterSpacing = (1.5 * S) + 'px';
+      g.fillStyle = 'rgba(214,236,243,.82)'; g.fillText(countText(), cr.cx, cr.cy);
+      if (hasLS) g.letterSpacing = '0px';
+    }
     // news line
     const nw = $('news'), nr = rect(nw);
     g.font = sansAt(nw); if (hasLS) g.letterSpacing = (1.6 * S) + 'px';
