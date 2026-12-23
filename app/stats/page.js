@@ -38,7 +38,7 @@ export default async function StatsPage() {
         <div style={s.small}>16eyes.life · Houston time{st?.since ? ` · counting since ${new Date(st.since + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}` : ""}</div>
         {!st ? <p style={{ marginTop: 24 }}>Couldn&apos;t load the numbers. Try again in a minute.</p> : (
           <table style={s.table}>
-            <thead><tr><th style={{ ...s.th, textAlign: "left" }} /><th style={s.th}>Today</th><th style={s.th}>Yesterday</th><th style={s.th}>7 days</th><th style={s.th}>All</th></tr></thead>
+            <thead><tr><th style={{ ...s.th, textAlign: "left" }} /><th style={s.th}>Today</th><th style={s.th}>Yesterday</th><th style={s.th}>Week</th><th style={s.th}>All</th></tr></thead>
             <tbody>
               {row("Visits", "visit")}
               {row("People", "visitor")}
@@ -51,7 +51,7 @@ export default async function StatsPage() {
           </table>
         )}
         <p style={{ ...s.small, textTransform: "none", letterSpacing: 0, marginTop: 28, lineHeight: 1.6 }}>
-          Visits counts every time the homepage opens. People counts each phone or computer once a day. Refresh the page for the latest numbers.
+          Visits counts every time the homepage opens. People counts each phone or computer once a day. Week is the last 7 days. Refresh the page for the latest numbers.
         </p>
       </div>
     </main>
