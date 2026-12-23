@@ -1,6 +1,6 @@
 "use client";
 
-// The upload page asks for the owner password, so only Vince can fill the room.
+// The upload page (and /stats) ask for the owner password, so only Vince can fill the room or see the numbers.
 import { useState } from "react";
 
 const font = '"Helvetica Neue", Helvetica, Arial, sans-serif';
@@ -13,7 +13,7 @@ const s = {
   back: { color: "#888", fontSize: 11, letterSpacing: ".16em", textTransform: "uppercase", textDecoration: "none" },
 };
 
-export default function OwnerLogin({ ready }) {
+export default function OwnerLogin({ ready, title = "fill the room" }) {
   const [pw, setPw] = useState("");
   const [msg, setMsg] = useState("");
   async function go(e) {
@@ -28,7 +28,7 @@ export default function OwnerLogin({ ready }) {
   return (
     <main style={s.page}>
       <div style={s.box}>
-        <div style={{ fontWeight: 700, fontSize: 26, letterSpacing: "-.02em" }}>fill the room</div>
+        <div style={{ fontWeight: 700, fontSize: 26, letterSpacing: "-.02em" }}>{title}</div>
         {ready ? (
           <form onSubmit={go} style={{ display: "grid", gap: 14 }}>
             <div style={s.small}>owner password</div>
