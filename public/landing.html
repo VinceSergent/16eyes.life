@@ -475,13 +475,13 @@ body { margin: 0; background: var(--bg); color: var(--ice); font-family: var(--s
     // tape: per-line wobble, a tracking band, and bursts of horizontal tearing
     float line = floor(b.y * R.y * .5);
     // wobble and color split are measured in pixels, so a bigger window doesn't mean a blurrier picture
-    float jit = ((h(vec2(line, floor(t*20.))) - .5) * .9 + sin(b.y*22. + t*1.3) * .45) / R.x;
+    float jit = ((h(vec2(line, floor(t*20.))) - .5) * .5 + sin(b.y*22. + t*1.3) * .3) / R.x;
     float by = 1. - fract(t*.065);
     float band = smoothstep(.07, 0., abs(b.y - by));
-    jit += band * (h(vec2(line, t)) - .5) * 34. / R.x;
+    jit += band * (h(vec2(line, t)) - .5) * 14. / R.x;
     float blk = floor(b.y*26.);
     float tear = step(.7, h(vec2(blk, floor(t*14.)))) * min(G, 1.);
-    jit += tear * (h(vec2(blk, floor(t*30.))) - .5) * .022;
+    jit += tear * (h(vec2(blk, floor(t*30.))) - .5) * .011;
     jit += B * sin(b.y*48. + t*9.) * 4.5 / R.x;          // scanlines wobble with the bass
     vec2 s = b + vec2(jit, 0.);
 
@@ -496,12 +496,12 @@ body { margin: 0; background: var(--bg); color: var(--ice); font-family: var(--s
     float sn2 = h(floor(b*R/3.2) + fract(t*6.1)*17.9);
     smoke *= .25 + 1.35 * mix(sn, sn2, .4);
     smoke = smoke * (1. + B*.6);
-    vec3 bg = vec3(.028) + vec3(smoke) * .42;
+    vec3 bg = vec3(.035) + vec3(smoke) * .46;
     float mid = smoothstep(.05, .95, length((s - .5) * vec2(1.25, 1.05)));
     bg *= mix(.22 + D*.6, 1.05, mid);
 
     // the interface, with red/blue drifting apart
-    vec2 ca = vec2(((s.x - .5) * 2.5 + .8) / R.x + tear*.01 + G*.003, 0.);
+    vec2 ca = vec2(((s.x - .5) * 1.8 + .6) / R.x + tear*.005 + G*.0015, 0.);
     vec4 c0 = ui(s);
     vec3 fg = vec3(ui(s + ca).r, c0.g, ui(s - ca).b);
 
@@ -535,27 +535,27 @@ body { margin: 0; background: var(--bg); color: var(--ice); font-family: var(--s
     float fy = 1. - fract(t * .4);                       // one pass every 2.5s
     float focus = smoothstep(.22, 0., abs(b.y - fy));
     focus = max(focus, step(F.x, b.y) * step(b.y, F.y)); // the logo always stays sharp
-    fg = mix(mix(fg, soft, .1), fg, focus);
+    fg = mix(mix(fg, soft, .06), fg, focus);
     halo *= .45 + gm * 1.1;
 
-    vec3 col = bg * (1. - c0.a*.95) + fg*1.05 + smear*.04 + halo * .8;
+    vec3 col = bg * (1. - c0.a*.95) + fg*1.2 + smear*.04 + halo * .85;
 
     col *= 1. + B*.12;
     col += grain * (.34 + B*.35) + (vec3(h(gp + t), h(gp - t*1.3), h(gp + t*2.1)) - .5) * .07;
     col *= 1. + grain * .35;
-    col *= .74 + .26 * sin(b.y * R.y * 3.14159);
+    col *= .8 + .2 * sin(b.y * R.y * 3.14159);
     col *= .92 + .08 * sin(b.x * R.x * 2.094 + vec3(0., 2.094, 4.188));
 
     // tracking band: the same grain, pushed harder and stretched sideways like tape dropout
     float bn = h(floor(b*R/vec2(4.2, 1.4)) + floor(t*24.)*7.1);
-    col += band * ((bn - .4) * .22 + grain * .45 + .03);
-    col += band * smoothstep(.93, 1., bn) * gm * .35;
+    col += band * ((bn - .4) * .1 + grain * .2 + .015);
+    col += band * smoothstep(.95, 1., bn) * gm * .18;
 
     // glass: vignette, rounded edge, flicker
-    col *= smoothstep(1.35, .4, length(cc * asp * vec2(.92, 1. - .25 * tall)));
+    col *= smoothstep(1.45, .4, length(cc * asp * vec2(.92, 1. - .25 * tall)));
     col *= mix(smoothstep(0., .015, b.x) * smoothstep(1., .985, b.x) * smoothstep(0., .02, b.y) * smoothstep(1., .98, b.y), 1., tall);
     col *= .965 + .035 * sin(t*57.);
-    col = vec3(dot(col, vec3(.3, .59, .11)));   // 100% black and white
+    col = vec3(dot(col, vec3(.3, .59, .11))) * 1.1;   // 100% black and white, lifted a little
     gl_FragColor = vec4(max(col, 0.), 1.);
   }`;
 
@@ -1053,7 +1053,7 @@ body { margin: 0; background: var(--bg); color: var(--ice); font-family: var(--s
   let last = performance.now(), start = last, depth = 0, nextBurst = 4;
   function frame(now) {
     const t = (now - start) / 1000, dt = Math.min(.05, (now - last) / 1000); last = now;
-    if (!reduce && t > nextBurst) { kick(rnd(.15, .35)); nextBurst = t + rnd(5, 10); }
+    if (!reduce && t > nextBurst) { kick(rnd(.1, .22)); nextBurst = t + rnd(8, 14); }
     glitch = Math.max(0, glitch - dt * 3.2);
     for (let i = 0; i < warp.length; i++) warp[i] = Math.max(0, warp[i] - dt * 1.5);
     lift += (liftTarget - lift) * Math.min(1, dt * 4.5);
