@@ -70,18 +70,18 @@ body { margin: 0; background: var(--bg); color: var(--ice); font-family: var(--s
 .menu { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; justify-items: center; }
 .menu a, .menu button {
   position: relative; display: inline-flex; background: none; border: 0; padding: 2px 6px; cursor: pointer; text-decoration: none;
-  font-family: var(--sans); font-weight: 700; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim);
+  font-family: var(--sans); font-weight: 700; font-size: 17px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim);
 }
 .menu .sel { color: var(--ice); }
 .menu a:focus-visible, .menu button:focus-visible { outline: 1px dotted var(--aqua); outline-offset: 4px; }
 .menu .alert { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); white-space: nowrap; color: var(--red); font-size: 10px; letter-spacing: .2em; }
 /* EP countdown under the disc: days:hours:minutes:seconds.hundredths */
 .count { margin-top: -6px; font-family: var(--sans); font-weight: 700; font-size: 11px; letter-spacing: .14em; color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.deeper { margin-top: 10px; background: none; border: 1px solid var(--dim); padding: 9px 16px 9px 20px; cursor: pointer; font-family: var(--sans); font-weight: 700; font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: var(--ice); }
+.deeper { margin-top: 10px; background: none; border: 1px solid var(--dim); padding: 9px 16px 9px 20px; cursor: pointer; font-family: var(--sans); font-weight: 700; font-size: 14px; letter-spacing: .3em; text-transform: uppercase; color: var(--ice); }
 .gl .stage .deeper { border-color: transparent; }
 .deeper:focus-visible { outline: 1px dotted var(--aqua); outline-offset: 4px; }
 /* one line of news under the logo */
-.news { font-family: var(--sans); font-weight: 700; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); text-decoration: none; padding: 2px 20px; white-space: nowrap; }   /* side padding leaves room for the two stars */
+.news { font-family: var(--sans); font-weight: 700; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); text-decoration: none; padding: 2px 20px; white-space: nowrap; }   /* side padding leaves room for the two stars */
 .news:focus-visible { outline: 1px dotted var(--aqua); outline-offset: 4px; }
 .note { font-size: 9px; letter-spacing: .16em; color: #3b5058; text-transform: uppercase; }
 
@@ -91,7 +91,7 @@ body { margin: 0; background: var(--bg); color: var(--ice); font-family: var(--s
 .gl .cd { visibility: hidden; }
 
 .phone3d { position: relative; display: block; width: 156px; height: 125px; margin-top: 4px; background: none; border: 0; padding: 0; cursor: pointer; }
-.phone3d .lbl { font-family: var(--sans); font-weight: 700; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--ice); }
+.phone3d .lbl { font-family: var(--sans); font-weight: 700; font-size: 17px; letter-spacing: .08em; text-transform: uppercase; color: var(--ice); }
 .phone3d:focus-visible { outline: 1px dotted #fff; outline-offset: 4px; }
 .gl .phone3d .lbl, .gl .phone3d .alert { color: transparent; }
 
@@ -164,8 +164,15 @@ body { margin: 0; background: var(--bg); color: var(--ice); font-family: var(--s
 }
 
 /* the smallest phones (iPhone SE): keep the long news line and the column inside one screen */
-@media (max-width: 340px) { .news { font-size: 10px; padding-inline: 16px; } }
+@media (max-width: 340px) { .news { font-size: 11px; padding-inline: 16px; } }
 @media (max-height: 600px) { .stage { gap: 8px; } }
+/* computers: the column is small on a big screen, so the words get a step larger there */
+@media (min-width: 900px) and (min-height: 640px) {
+  .menu { gap: 9px; }
+  .menu a, .menu button, .phone3d .lbl { font-size: 20px; }
+  .news { font-size: 14px; }
+  .deeper { font-size: 16px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .drift, .bar i { animation: none !important; }
   .bar i { width: 68%; }
