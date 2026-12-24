@@ -753,6 +753,18 @@ body { margin: 0; background: var(--bg); color: var(--ice); font-family: var(--s
     return `${pad(d)}:${pad(h)}:${pad(m)}:${pad(sec)}.${pad(cs)}`;
   }
   if (SHOW_COUNT) { const ce = document.getElementById('count'); const tick = () => { ce.textContent = countText(); }; tick(); setInterval(tick, 50); }
+  // the news line switches itself to the new single when it drops: Wed Dec 23 2026, 11 PM in Houston (CST, UTC-6)
+  const SINGLE_AT = Date.parse('2026-12-24T05:00:00Z');
+  const SINGLE_TEXT = 'New: Top of World';
+  const SINGLE_URL = 'https://open.spotify.com/album/0DiHvZBwDc4IMPUeeHb8bD';
+  function newsSwitch() {
+    const nw = document.getElementById('news');
+    if (Date.now() < SINGLE_AT) { setTimeout(newsSwitch, Math.min(SINGLE_AT - Date.now(), 6e4)); return; }
+    if (nw.textContent === SINGLE_TEXT) return;
+    nw.textContent = SINGLE_TEXT; nw.href = SINGLE_URL;
+    if (typeof fit === 'function') fit();
+  }
+  newsSwitch();
   const sansAt = (el, w = 700) => `${w} ${parseFloat(getComputedStyle(el).fontSize) * S}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
   const hasLS = 'letterSpacing' in g;
 
