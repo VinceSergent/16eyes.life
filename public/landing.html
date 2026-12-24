@@ -1103,5 +1103,33 @@ body { margin: 0; background: var(--bg); color: var(--ice); font-family: var(--s
 })();
 </script>
 
+<script>
+/* counts for Vince's /stats page: one ping per visit, one per tap on a link. No cookies, nothing about the person. */
+(() => {
+  if (navigator.webdriver) return;
+  const send = body => {
+    const data = JSON.stringify(body);
+    try { if (navigator.sendBeacon && navigator.sendBeacon('/api/hit', new Blob([data], { type: 'text/plain' }))) return; } catch (e) {}
+    fetch('/api/hit', { method: 'POST', body: data, keepalive: true }).catch(() => {});
+  };
+  let first = false;
+  try {
+    const today = new Date().toDateString();
+    first = localStorage.getItem('16eyes-seen') !== today;
+    localStorage.setItem('16eyes-seen', today);
+  } catch (e) {}
+  send({ e: 'visit', first });
+  // capture phase, so the tap is counted before anything else on the page handles it
+  document.addEventListener('click', ev => {
+    const el = ev.target.closest && ev.target.closest('#news, [data-link], #phone, #deeper');
+    if (!el) return;
+    if (el.id === 'news') send({ e: 'tap', news: true, l: el.textContent.trim() });
+    else if (el.id === 'phone') send({ e: 'tap', l: 'The Line' });
+    else if (el.id === 'deeper') send({ e: 'tap', l: 'Go deeper' });
+    else send({ e: 'tap', l: el.dataset.link });
+  }, true);
+})();
+</script>
+
 </body>
 </html>
