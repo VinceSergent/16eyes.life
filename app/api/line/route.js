@@ -2,6 +2,8 @@
 // (hash "line:signups", keyed by number) so it can be exported to Laylo later. If LAYLO_API_KEY
 // is ever set (Laylo Pro), the number is also sent straight to Laylo.
 
+import { bump } from "../../../lib/stats.js";
+
 const CONSENT = "I agree to get texts from 16eyes about music, drops and shows. Msg & data rates may apply. Reply STOP to opt out.";
 
 function toE164(raw) {
@@ -52,7 +54,8 @@ export async function POST(request) {
   const ip = (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || undefined;
   const record = { phone, joinedAt: new Date().toISOString(), consent: CONSENT, source: "16eyes.life phone" };
   try {
-    await redis(["HSETNX", "line:signups", phone, JSON.stringify(record)]);   // keep the first sign-up if they join twice
+    const isNew = await redis(["HSETNX", "line:signups", phone, JSON.stringify(record)]);   // keep the first sign-up if they join twice
+    if (isNew === 1 && phone !== "+15555550100") await bump("signup").catch(() => {});   // for the numbers on /stats
   } catch (err) {
     console.error("saving number failed", err);
     return Response.json({ ok: false, error: "storage" }, { status: 503 });
